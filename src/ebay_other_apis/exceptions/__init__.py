@@ -1,0 +1,9 @@
+"""Exceptions package."""
+
+from __future__ import annotations
+
+from .other_apis_exception import OtherApisException
+
+__all__ = [
+    "OtherApisException",
+]
