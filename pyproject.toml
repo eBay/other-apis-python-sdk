@@ -1,0 +1,101 @@
+[build-system]
+requires = ["setuptools>=61.0", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "ebay-other-apis-python-sdk"
+version = "0.1.0"
+description = "eBay Other APIs SDK for Python."
+readme = "README.md"
+requires-python = ">=3.9"
+license = { text = "Apache-2.0" }
+authors = [{ name = "eBay Inc." }]
+dependencies = [
+    "httpx>=0.27.0",
+    "typing-extensions>=4.1.0",
+    "microsoft-kiota-bundle>=1.9.10",
+    "pydantic>=2.0.0"
+]
+
+[project.optional-dependencies]
+dev = [
+    "pyright==1.1.414",
+    "ruff==0.16.8",
+    "build==1.4.4"
+]
+# GraphQL codegen toolchain, kept separate from `dev` and installed into an
+# isolated environment by generate.sh. ariadne-codegen pins its own (older) ruff
+# for formatting generated code, which conflicts with the dev ruff, so it must
+# not share an environment with the lint/type tooling. Requires Python >= 3.10.
+# This is only needed for code generation; the SDK runtime works with Python 3.9+.
+codegen = [
+    "ariadne-codegen>=0.19.0"
+]
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+ebay_other_apis = ["generated/*.json", "generated_kiota/**/*.py", "generated_kiota/**/*.json", "generated/graphql_client/**/*.py", "graphql/operations/*.graphql", "py.typed"]
+
+[tool.pyright]
+include = ["src"]
+exclude = [
+    "src/ebay_other_apis/generated_kiota",
+    "src/ebay_other_apis/generated/graphql_client",
+]
+pythonVersion = "3.9"
+typeCheckingMode = "strict"
+reportUnnecessaryTypeIgnoreComment = true
+
+[tool.ruff]
+target-version = "py39"
+src = ["src"]
+extend-exclude = [
+    "src/ebay_other_apis/generated_kiota",
+    "src/ebay_other_apis/generated/graphql_client",
+]
+
+[tool.ruff.lint]
+select = ["E4", "E7", "E9", "F", "I", "B", "ANN001", "ANN201", "ANN202", "ANN401", "TID251"]
+
+# ANN401 guards function signatures; TID251 also catches nested annotations,
+# aliases, and cast(Any, ...) in handwritten code. Generated code stays excluded.
+[tool.ruff.lint.flake8-tidy-imports.banned-api]
+"typing.Any" = { msg = "Use a concrete type, a TypeVar, or JSONValue instead of Any." }
+"typing_extensions.Any" = { msg = "Use a concrete type, a TypeVar, or JSONValue instead of Any." }
+
+# Typed GraphQL client codegen. Generates a fully-typed async client + Pydantic
+# models from the eBay GraphQL schema and the operation documents, replacing the
+# untyped python-graphql-client approach. Mirrors the Java SDK's Apollo codegen.
+[tool.ariadne-codegen]
+schema_path = "specs/eBay_Graph.graphqls"
+queries_path = "src/ebay_other_apis/graphql/operations"
+target_package_name = "graphql_client"
+target_package_path = "src/ebay_other_apis/generated"
+client_name = "OtherApisGraphQLGeneratedClient"
+include_comments = "none"
+
+# Wire-format scalar types: precise decimals and temporal values stay strings.
+[tool.ariadne-codegen.scalars.CountryCode]
+type = "str"
+[tool.ariadne-codegen.scalars.DateTime]
+type = "str"
+[tool.ariadne-codegen.scalars.Decimal]
+type = "str"
+[tool.ariadne-codegen.scalars.Duration]
+type = "str"
+[tool.ariadne-codegen.scalars.Epid]
+type = "str"
+[tool.ariadne-codegen.scalars.HttpOrHttpsUrl]
+type = "str"
+[tool.ariadne-codegen.scalars.HttpsUrl]
+type = "str"
+[tool.ariadne-codegen.scalars.IdempotencyKey]
+type = "str"
+[tool.ariadne-codegen.scalars.Invoicee]
+type = "str"
+[tool.ariadne-codegen.scalars.Percentage]
+type = "int"
+[tool.ariadne-codegen.scalars.Time]
+type = "str"
