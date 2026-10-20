@@ -17,6 +17,12 @@ from __future__ import annotations
 
 
 class OtherApisException(Exception):
-    def __init__(self, message: str, cause: Exception | None = None) -> None:
+    def __init__(
+        self,
+        message: str,
+        cause: Exception | None = None,
+        response_body: str | None = None,
+    ) -> None:
         super().__init__(message)
         self.cause = cause
+        self.response_body = response_body
