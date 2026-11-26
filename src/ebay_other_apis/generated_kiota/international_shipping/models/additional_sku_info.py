@@ -18,48 +18,38 @@ from dataclasses import dataclass, field
 from kiota_abstractions.serialization import AdditionalDataHolder, Parsable, ParseNode, SerializationWriter
 from typing import Any, Optional, TYPE_CHECKING, Union
 
-if TYPE_CHECKING:
-    from .vero_reported_item_status_enum import VeroReportedItemStatusEnum
-
 @dataclass
-class ReportedItem(AdditionalDataHolder, Parsable):
+class AdditionalSkuInfo(AdditionalDataHolder, Parsable):
     """
-    This type defines the item ID and status of a VeRO report. If applicable, a reason for report failure is also returned.
+    This array is used if one or more products in the package requires additional SKU-related name-value pairs.
     """
     # Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.
     additional_data: dict[str, Any] = field(default_factory=dict)
 
-    # The unique identifier of the listing that is being reported for copyright, trademark, or intellectual right infringement.
-    item_id: Optional[str] = None
-    # This text explanation is submitted by eBay when the submission of a VeRO Report has failed or was blocked.<br><br>This field is conditionally returned if the <b>status</b> value of the report is <code>ClarificationRequired</code> or <code>SubmissionFailed</code>.
-    reason_for_failure: Optional[str] = None
-    # The current status of the VeRO reported item.
-    status: Optional[VeroReportedItemStatusEnum] = None
+    # The name of the additional SKU information attribute.
+    name: Optional[str] = None
+    # The value of the additional SKU information attribute.
+    value: Optional[str] = None
     
     @staticmethod
-    def create_from_discriminator_value(parse_node: ParseNode) -> ReportedItem:
+    def create_from_discriminator_value(parse_node: ParseNode) -> AdditionalSkuInfo:
         """
         Creates a new instance of the appropriate class based on discriminator value
         param parse_node: The parse node to use to read the discriminator value and create the object
-        Returns: ReportedItem
+        Returns: AdditionalSkuInfo
         """
         if parse_node is None:
             raise TypeError("parse_node cannot be null.")
-        return ReportedItem()
+        return AdditionalSkuInfo()
     
     def get_field_deserializers(self,) -> dict[str, Callable[[ParseNode], None]]:
         """
         The deserialization information for the current model
         Returns: dict[str, Callable[[ParseNode], None]]
         """
-        from .vero_reported_item_status_enum import VeroReportedItemStatusEnum
-
-        from .vero_reported_item_status_enum import VeroReportedItemStatusEnum
-
         fields: dict[str, Callable[[Any], None]] = {
-            "itemId": lambda n : setattr(self, 'item_id', n.get_str_value()),
-            "reasonForFailure": lambda n : setattr(self, 'reason_for_failure', n.get_str_value()),
-            "status": lambda n : setattr(self, 'status', n.get_enum_value(VeroReportedItemStatusEnum)),
+            "name": lambda n : setattr(self, 'name', n.get_str_value()),
+            "value": lambda n : setattr(self, 'value', n.get_str_value()),
         }
         return fields
     
@@ -71,9 +61,8 @@ class ReportedItem(AdditionalDataHolder, Parsable):
         """
         if writer is None:
             raise TypeError("writer cannot be null.")
-        writer.write_str_value("itemId", self.item_id)
-        writer.write_str_value("reasonForFailure", self.reason_for_failure)
-        writer.write_enum_value("status", self.status)
+        writer.write_str_value("name", self.name)
+        writer.write_str_value("value", self.value)
         writer.write_additional_data_value(self.additional_data)
     
 

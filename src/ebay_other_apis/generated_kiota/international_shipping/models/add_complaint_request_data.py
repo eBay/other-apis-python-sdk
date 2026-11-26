@@ -35,7 +35,7 @@ class AddComplaintRequestData(AdditionalDataHolder, Parsable):
     complaint_date: Optional[str] = None
     # This string specifies the reason the complaint was filed.<br><br><b>Max length</b>: 200 characters
     complaint_reason: Optional[str] = None
-    # The type of complaint being filed.<br><br><b>Valid values</b>:<ul><li><code>ABNORMAL_COLLECTION_COMPLAINT</code></li><li><code>LOST_PACKAGE_COMPLAINT</code></li></ul>
+    # The type of complaint being filed.<br><br><b>Valid values</b>:<ul><li><code>ABNORMAL_COLLECTION_COMPLAINT</code></li><li><code>ABNORMAL_PICKUP_COMPLAINT</code></li><li><code>LOST_PACKAGE_COMPLAINT</code></li></ul>
     complaint_type: Optional[ComplaintTypeEnum] = None
     # The unique identifier of the address associated with the complaint.<br><br>This field is required if the complain being filed is associated with a specific address.
     preference_id: Optional[int] = None

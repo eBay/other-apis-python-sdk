@@ -8,7 +8,6 @@ from .clients.rest import (
     InternationalShippingClient,
     TranslationClient,
     VeroApiV2Client,
-    VeroClient,
 )
 from .configuration import (
     KiotaAuthProvider,
@@ -28,6 +27,5 @@ __all__ = [
     "InternationalShippingClient",
     "TranslationClient",
     "VeroApiV2Client",
-    "VeroClient",
     "OtherApisException",
 ]

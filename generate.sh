@@ -46,11 +46,6 @@ kiota generate -l python -d specs/openapi/vero-api-v2.json \
   -c VeroApiV2ApiClient -n ebay_other_apis.generated_kiota.vero_api_v2 \
   -o src/ebay_other_apis/generated_kiota/vero_api_v2 --ebc --co
 
-echo "Generating VeroApiClient..."
-kiota generate -l python -d specs/openapi/vero.json \
-  -c VeroApiClient -n ebay_other_apis.generated_kiota.vero \
-  -o src/ebay_other_apis/generated_kiota/vero --ebc --co
-
 CODEGEN_PYTHON=""
 for candidate in python3.12 python3.11 python3.10 python3; do
   if command -v "$candidate" >/dev/null 2>&1; then

@@ -19,6 +19,7 @@ from kiota_abstractions.serialization import AdditionalDataHolder, Parsable, Par
 from typing import Any, Optional, TYPE_CHECKING, Union
 
 if TYPE_CHECKING:
+    from .additional_sku_info import AdditionalSkuInfo
     from .amount import Amount
     from .exemption_type_enum import ExemptionTypeEnum
     from .f_d_c_sku_request import FDCSkuRequest
@@ -32,6 +33,8 @@ class SkuRequest(AdditionalDataHolder, Parsable):
     # Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.
     additional_data: dict[str, Any] = field(default_factory=dict)
 
+    # Additional SKU information.
+    additional_sku_info: Optional[list[AdditionalSkuInfo]] = None
     # The unique identifier of a CPSC profile.
     cpsc_profile_id: Optional[str] = None
     # The unique identifier of the battery's electric qualification, which indicates that the battery has a certificate of approval for global shipping.<br><br>This value is returned in the <a href="/develop/api/sell/edelivery_international_shipping_api#sell-edelivery_international_shipping_api-battery_qualifications-getbatteryqualifications">getBatteryQualifications</a> method.
@@ -83,17 +86,20 @@ class SkuRequest(AdditionalDataHolder, Parsable):
         The deserialization information for the current model
         Returns: dict[str, Callable[[ParseNode], None]]
         """
+        from .additional_sku_info import AdditionalSkuInfo
         from .amount import Amount
         from .exemption_type_enum import ExemptionTypeEnum
         from .f_d_c_sku_request import FDCSkuRequest
         from .li_battery_type_enum import LiBatteryTypeEnum
 
+        from .additional_sku_info import AdditionalSkuInfo
         from .amount import Amount
         from .exemption_type_enum import ExemptionTypeEnum
         from .f_d_c_sku_request import FDCSkuRequest
         from .li_battery_type_enum import LiBatteryTypeEnum
 
         fields: dict[str, Callable[[Any], None]] = {
+            "additionalSkuInfo": lambda n : setattr(self, 'additional_sku_info', n.get_collection_of_object_values(AdditionalSkuInfo)),
             "cpscProfileId": lambda n : setattr(self, 'cpsc_profile_id', n.get_str_value()),
             "elecQualificationId": lambda n : setattr(self, 'elec_qualification_id', n.get_str_value()),
             "exemptionType": lambda n : setattr(self, 'exemption_type', n.get_enum_value(ExemptionTypeEnum)),
@@ -122,6 +128,7 @@ class SkuRequest(AdditionalDataHolder, Parsable):
         """
         if writer is None:
             raise TypeError("writer cannot be null.")
+        writer.write_collection_of_object_values("additionalSkuInfo", self.additional_sku_info)
         writer.write_str_value("cpscProfileId", self.cpsc_profile_id)
         writer.write_str_value("elecQualificationId", self.elec_qualification_id)
         writer.write_enum_value("exemptionType", self.exemption_type)

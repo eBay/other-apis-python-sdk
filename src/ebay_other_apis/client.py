@@ -27,7 +27,6 @@ from .clients.rest.identity_client import IdentityClient
 from .clients.rest.international_shipping_client import InternationalShippingClient
 from .clients.rest.translation_client import TranslationClient
 from .clients.rest.vero_api_v2_client import VeroApiV2Client
-from .clients.rest.vero_client import VeroClient
 from .configuration.kiota_auth_provider import KiotaAuthProvider
 from .configuration.other_apis_configuration import (
     OtherApisConfiguration,
@@ -37,10 +36,9 @@ from .generated_kiota.international_shipping.international_shipping_api_client i
     InternationalShippingApiClient,
 )
 from .generated_kiota.translation.translation_api_client import TranslationApiClient
-from .generated_kiota.vero.vero_api_client import VeroApiClient
 from .generated_kiota.vero_api_v2.vero_api_v2_api_client import VeroApiV2ApiClient
 
-T = TypeVar("T", IdentityApiClient, InternationalShippingApiClient, TranslationApiClient, VeroApiV2ApiClient, VeroApiClient)
+T = TypeVar("T", IdentityApiClient, InternationalShippingApiClient, TranslationApiClient, VeroApiV2ApiClient)
 
 
 class OtherApisClient:
@@ -67,9 +65,6 @@ class OtherApisClient:
         )
         self.vero_api_v2 = VeroApiV2Client(
             self._create_kiota_client(VeroApiV2ApiClient, auth, config.get_vero_api_v2_base_url()), config
-        )
-        self.vero = VeroClient(
-            self._create_kiota_client(VeroApiClient, auth, config.get_vero_base_url()), config
         )
 
     def _create_kiota_client(

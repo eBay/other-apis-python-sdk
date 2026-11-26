@@ -45,7 +45,10 @@ class KiotaAuthProvider(AccessTokenProvider):
         uri: str,
         additional_authentication_context: dict[str, object] | None = None,
     ) -> str:
-        _ = (uri, additional_authentication_context)
+        _ = additional_authentication_context
+        # Never hand the token to a host outside the trusted list, or over plain http off loopback.
+        if not self._config.is_trusted_url(uri):
+            return ""
         return self.get_authorization_token_sync()
 
     def get_allowed_hosts_validator(self) -> AllowedHostsValidator:

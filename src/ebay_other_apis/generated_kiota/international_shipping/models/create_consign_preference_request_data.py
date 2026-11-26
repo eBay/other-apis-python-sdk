@@ -39,7 +39,7 @@ class CreateConsignPreferenceRequestData(AdditionalDataHolder, Parsable):
     pickup_address: Optional[PickupAddressRequestData] = None
     # The pickup time that the pickup location supports.<br><br>This field is required if the <code>PICK_UP</code> address type is specified.
     pickup_time: Optional[PickUpTimeTypeEnum] = None
-    # The address type of the consign address.<br><br><b>Valid values</b>:<ul><li><code>PICK_UP</code></li><li><code>DROP_OFF</code></li><li><code>FORWARD_DEPLOYMENT</code></li><li><code>RDC</code></li><li><code>CN_POST_DROP_OFF</code></li><li><code>CN_POST_PICK_UP</code></li><li><code>HK_POST_DROP_OFF</code></li></ul>
+    # The address type of the consign address.<br><br><b>Valid values</b>:<ul><li><code>PICK_UP</code></li><li><code>DROP_OFF</code></li><li><code>FORWARD_DEPLOYMENT</code></li><li><code>RDC</code></li><li><code>RDC_DROP_OFF</code></li><li><code>CN_POST_DROP_OFF</code></li><li><code>CN_POST_PICK_UP</code></li><li><code>HK_POST_DROP_OFF</code></li></ul>
     type: Optional[ConsignTypeEnum] = None
     
     @staticmethod
