@@ -11,9 +11,7 @@ permissions:
 
 jobs:
   validate:
-    runs-on:
-      group: ubuntu-latest
-      labels: ubuntu-latest
+    runs-on: ubuntu-latest
     timeout-minutes: 15
     strategy:
       fail-fast: false
