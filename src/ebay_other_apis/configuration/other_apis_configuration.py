@@ -26,6 +26,7 @@ DEFAULT_ALLOWED_HOSTS = frozenset(
             "api.sandbox.ebay.com",
             "apiz.ebay.com",
             "apiz.sandbox.ebay.com",
+            "graphqlapi.sandbox.ebay.com",
     }
 )
 
@@ -46,6 +47,7 @@ class OtherApisConfiguration:
         international_shipping_base_url: str | None = None,
         translation_base_url: str | None = None,
         vero_api_v2_base_url: str | None = None,
+        graphql_base_url: str | None = None,
         allowed_hosts: Iterable[str] | None = None,
     ) -> None:
         self.access_token: str | None = None
@@ -56,6 +58,7 @@ class OtherApisConfiguration:
         self.international_shipping_base_url = self._validate_host(international_shipping_base_url or "https://api.ebay.com/sell/edelivery_international_shipping/v1")
         self.translation_base_url = self._validate_host(translation_base_url or "https://api.ebay.com/commerce/translation/v1_beta")
         self.vero_api_v2_base_url = self._validate_host(vero_api_v2_base_url or "https://api.ebay.com/commerce/vero/v2")
+        self.graphql_base_url = self._validate_host(graphql_base_url or "https://api.ebay.com/graphql")
 
     def __repr__(self) -> str:
         token = "[REDACTED]" if self.access_token else None
@@ -85,6 +88,12 @@ class OtherApisConfiguration:
 
     def get_vero_api_v2_base_url(self) -> str:
         return self.vero_api_v2_base_url
+
+    def get_graphql_base_url(self) -> str:
+        return self.graphql_base_url
+
+    def set_graphql_base_url(self, url: str) -> None:
+        self.graphql_base_url = self._validate_host(url)
 
     def is_trusted_url(self, url: str) -> bool:
         """True when url uses an allowed host and https, or http on a loopback host."""

@@ -63,27 +63,23 @@ if [ ! -x "$VENV/bin/python" ]; then
 fi
 "$VENV/bin/pip" install -q --upgrade pip
 "$VENV/bin/pip" install -q ruff==0.16.8
-if [ -f specs/eBay_Graph.graphqls ]; then
-  echo "Generating typed GraphQL client (ariadne-codegen)..."
-  PY_VERSION="$("$CODEGEN_PYTHON" -c 'import sys; print(f"{sys.version_info.major}.{sys.version_info.minor}")')"
-  case "$PY_VERSION" in
-    3.10|3.11|3.12|3.13|3.14) ;;
-    *)
-      echo "Error: ariadne-codegen needs Python >= 3.10, found $PY_VERSION ($CODEGEN_PYTHON)" >&2
-      exit 1
-      ;;
-  esac
-  "$VENV/bin/pip" install -q "ariadne-codegen>=0.19.0"
-  mkdir -p src/ebay_other_apis/generated
-  rm -rf src/ebay_other_apis/generated/graphql_client
-  CONFIG_ARGS=()
-  if [ -f ariadne-codegen.toml ]; then
-    CONFIG_ARGS=(--config ariadne-codegen.toml)
-  fi
-  "$VENV/bin/python" -m ariadne_codegen "${CONFIG_ARGS[@]}"
-else
-  rm -rf src/ebay_other_apis/generated/graphql_client
+echo "Generating typed GraphQL client (ariadne-codegen)..."
+PY_VERSION="$("$CODEGEN_PYTHON" -c 'import sys; print(f"{sys.version_info.major}.{sys.version_info.minor}")')"
+case "$PY_VERSION" in
+  3.10|3.11|3.12|3.13|3.14) ;;
+  *)
+    echo "Error: ariadne-codegen needs Python >= 3.10, found $PY_VERSION ($CODEGEN_PYTHON)" >&2
+    exit 1
+    ;;
+esac
+"$VENV/bin/pip" install -q "ariadne-codegen>=0.19.0"
+mkdir -p src/ebay_other_apis/generated
+rm -rf src/ebay_other_apis/generated/graphql_client
+CONFIG_ARGS=()
+if [ -f ariadne-codegen.toml ]; then
+  CONFIG_ARGS=(--config ariadne-codegen.toml)
 fi
+"$VENV/bin/python" -m ariadne_codegen "${CONFIG_ARGS[@]}"
 
 python3 - <<'PY'
 from pathlib import Path

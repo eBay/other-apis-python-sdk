@@ -1,5 +1,14 @@
 # ChangeLog
 
+## 1.1.0 (12/14/2026)
+
+### Added
+
+- GraphQL support. `OtherApisClient.graphql` is an `OtherApisGraphQLClient` with the `user` operation, which moved here from the Account Management SDK.
+- `DynamicGraphQLClient` and `GraphQLException`, exported from `ebay_other_apis`.
+- `graphql_base_url` argument of `OtherApisConfiguration`, with `get_graphql_base_url()` and `set_graphql_base_url(url)`. It defaults to `https://api.ebay.com/graphql`.
+- `graphqlapi.sandbox.ebay.com` in the default `allowed_hosts`.
+
 ## 1.0.0 (11/26/2026)
 
 ### Breaking changes
