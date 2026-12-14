@@ -1,0 +1,30 @@
+[tool.ariadne-codegen]
+schema_path = "specs/eBay_Graph.graphqls"
+queries_path = "src/ebay_other_apis/graphql/operations"
+target_package_name = "graphql_client"
+target_package_path = "src/ebay_other_apis/generated"
+client_name = "OtherApisGraphQLGeneratedClient"
+include_comments = "none"
+
+[tool.ariadne-codegen.scalars.CountryCode]
+type = "str"
+[tool.ariadne-codegen.scalars.DateTime]
+type = "str"
+[tool.ariadne-codegen.scalars.Decimal]
+type = "str"
+[tool.ariadne-codegen.scalars.Duration]
+type = "str"
+[tool.ariadne-codegen.scalars.Epid]
+type = "str"
+[tool.ariadne-codegen.scalars.HttpOrHttpsUrl]
+type = "str"
+[tool.ariadne-codegen.scalars.HttpsUrl]
+type = "str"
+[tool.ariadne-codegen.scalars.IdempotencyKey]
+type = "str"
+[tool.ariadne-codegen.scalars.Invoicee]
+type = "str"
+[tool.ariadne-codegen.scalars.Time]
+type = "str"
+[tool.ariadne-codegen.scalars.Percentage]
+type = "int"

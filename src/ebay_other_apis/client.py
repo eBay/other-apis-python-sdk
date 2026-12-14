@@ -23,6 +23,8 @@ from kiota_abstractions.authentication.base_bearer_token_authentication_provider
 )
 from kiota_http.httpx_request_adapter import HttpxRequestAdapter
 
+from .clients.graphql.dynamic_graphql_client import DynamicGraphQLClient
+from .clients.graphql.other_apis_graphql_client import OtherApisGraphQLClient
 from .clients.rest.identity_client import IdentityClient
 from .clients.rest.international_shipping_client import InternationalShippingClient
 from .clients.rest.translation_client import TranslationClient
@@ -66,6 +68,17 @@ class OtherApisClient:
         self.vero_api_v2 = VeroApiV2Client(
             self._create_kiota_client(VeroApiV2ApiClient, auth, config.get_vero_api_v2_base_url()), config
         )
+        dynamic = DynamicGraphQLClient(config)
+        self._graphql_http_client: httpx.AsyncClient = httpx.AsyncClient(
+            timeout=httpx.Timeout(10.0, connect=10.0, read=30.0, write=30.0),
+            limits=httpx.Limits(max_connections=100, max_keepalive_connections=20),
+            verify=True,
+        )
+        self.graphql: OtherApisGraphQLClient = OtherApisGraphQLClient(
+            dynamic,
+            config,
+            http_client=self._graphql_http_client,
+        )
 
     def _create_kiota_client(
         self,
@@ -82,6 +95,7 @@ class OtherApisClient:
 
     async def aclose(self) -> None:
         await self._rest_http_client.aclose()
+        await self._graphql_http_client.aclose()
 
     async def close(self) -> None:
         await self.aclose()

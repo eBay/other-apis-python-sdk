@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 from .client import OtherApisClient
+from .clients.graphql import DynamicGraphQLClient, OtherApisGraphQLClient
 from .clients.rest import (
     IdentityClient,
     InternationalShippingClient,
@@ -15,7 +16,7 @@ from .configuration import (
     RequestOptions,
     TokenContext,
 )
-from .exceptions import OtherApisException
+from .exceptions import GraphQLException, OtherApisException
 
 __all__ = [
     "OtherApisClient",
@@ -27,5 +28,8 @@ __all__ = [
     "InternationalShippingClient",
     "TranslationClient",
     "VeroApiV2Client",
+    "DynamicGraphQLClient",
+    "OtherApisGraphQLClient",
     "OtherApisException",
+    "GraphQLException",
 ]

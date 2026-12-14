@@ -47,7 +47,7 @@ class KiotaRequestAdapter(Protocol):
         error_map: Optional[dict[str, type[object]]],
     ) -> Optional[bytes]: ...
 
-    async def send_no_content_async(
+    async def send_no_response_content_async(
         self,
         request_info: KiotaRequestInformation,
         error_map: Optional[dict[str, type[object]]],
