@@ -24,7 +24,9 @@ type = "str"
 type = "str"
 [tool.ariadne-codegen.scalars.Invoicee]
 type = "str"
-[tool.ariadne-codegen.scalars.Time]
-type = "str"
+[tool.ariadne-codegen.scalars.Long]
+type = "int"
 [tool.ariadne-codegen.scalars.Percentage]
 type = "int"
+[tool.ariadne-codegen.scalars.Time]
+type = "str"
