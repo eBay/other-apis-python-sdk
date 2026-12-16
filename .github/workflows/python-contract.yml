@@ -1,0 +1,97 @@
+name: Reusable Python SDK contract regression
+
+on:
+  workflow_call:
+    inputs:
+      spec-directory:
+        description: Directory containing OpenAPI JSON specs
+        type: string
+        default: specs/openapi
+      graphql-operations:
+        description: Directory containing SDK GraphQL operations (default src/<package>/graphql/operations)
+        type: string
+        default: ''
+      graphql-schema:
+        description: Base GraphQL schema under specs (missing file skips GraphQL)
+        type: string
+        default: specs/eBay_Graph.graphqls
+      package:
+        description: Optional SDK package under src (auto-discovered by default)
+        type: string
+        default: ''
+      client-class:
+        description: Optional exported SDK facade class name (auto-discovered by default)
+        type: string
+        default: ''
+      config-class:
+        description: Optional exported SDK configuration class name (auto-discovered by default)
+        type: string
+        default: ''
+      base-urls:
+        description: Optional JSON object overriding inferred configuration base URL paths
+        type: string
+        default: '{}'
+      python-version:
+        description: Python version used to install the SDK and run the adapter
+        type: string
+        default: '3.13'
+      include-errors:
+        description: Include declared 4xx responses
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+
+jobs:
+  contract:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09
+        with:
+          persist-credentials: false
+
+      - id: python
+        uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0
+        with:
+          python-version: ${{ inputs.python-version }}
+
+      - name: Install SDK
+        run: python -m pip install --disable-pip-version-check .
+
+      - name: Test contract adapter
+        run: python -m unittest discover -s tools/contract-test/adapters/python -p 'test_*.py'
+
+      - name: Locate GraphQL operations
+        id: graphql
+        env:
+          OPERATIONS: ${{ inputs.graphql-operations }}
+          PACKAGE: ${{ inputs.package }}
+        run: |
+          set -euo pipefail
+          if [[ -z "$OPERATIONS" ]]; then
+            shopt -s nullglob
+            candidates=(src/${PACKAGE:-*}/graphql/operations)
+            if (( ${#candidates[@]} > 1 )); then
+              echo "Multiple GraphQL operation directories: ${candidates[*]}; set graphql-operations" >&2
+              exit 1
+            fi
+            OPERATIONS=${candidates[0]:-}
+          fi
+          echo "operations=$OPERATIONS" >> "$GITHUB_OUTPUT"
+
+      - name: Run SDK contract tests
+        uses: ./.github/actions/contract-test
+        env:
+          CONTRACT_PYTHON: ${{ steps.python.outputs.python-path }}
+          CONTRACT_PYTHON_PACKAGE: ${{ inputs.package }}
+          CONTRACT_PYTHON_CLIENT_CLASS: ${{ inputs.client-class }}
+          CONTRACT_PYTHON_CONFIG_CLASS: ${{ inputs.config-class }}
+          CONTRACT_PYTHON_BASE_URLS: ${{ inputs.base-urls }}
+        with:
+          spec-directory: ${{ inputs.spec-directory }}
+          graphql-operations: ${{ steps.graphql.outputs.operations }}
+          graphql-schema: ${{ steps.graphql.outputs.operations && inputs.graphql-schema || '' }}
+          adapter-command: '"$CONTRACT_PYTHON" "$CONTRACT_ACTION_PATH/../../../tools/contract-test/adapters/python/adapter.py"'
+          include-errors: ${{ inputs.include-errors }}
