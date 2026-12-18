@@ -6,6 +6,8 @@ target_package_path = "src/ebay_other_apis/generated"
 client_name = "OtherApisGraphQLGeneratedClient"
 include_comments = "none"
 
+[tool.ariadne-codegen.scalars.BigIntAsString]
+type = "str"
 [tool.ariadne-codegen.scalars.CountryCode]
 type = "str"
 [tool.ariadne-codegen.scalars.DateTime]
