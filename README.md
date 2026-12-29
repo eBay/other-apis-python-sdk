@@ -9,10 +9,10 @@ Python client for eBay Identity, International Shipping, Translation, and VeRO A
 
 ## Installation
 
-From a checkout of this repository:
+Install from [PyPI](https://pypi.org/project/ebay-other-apis-python-sdk/):
 
 ```bash
-python -m pip install .
+pip install ebay-other-apis-python-sdk
 ```
 
 ## Usage
