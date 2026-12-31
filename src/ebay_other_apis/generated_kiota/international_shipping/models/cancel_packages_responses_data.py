@@ -30,7 +30,7 @@ class CancelPackagesResponsesData(AdditionalDataHolder, Parsable):
     message: Optional[str] = None
     # The unique identifier of the canceled package.
     package_id: Optional[str] = None
-    # The result code detailing the results cancelation process.<br><br>For example, a result code of <code>200</code> indicates that the call was a success and the package and tracking number were canceled.
+    # The result code detailing the results of the cancelation process.<br><br>For example, a result code of <code>200</code> indicates that the call was a success and the package and tracking number were canceled.
     result_code: Optional[str] = None
     
     @staticmethod

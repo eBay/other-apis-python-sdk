@@ -896,6 +896,7 @@ class ReturnPreferenceStatus(str, Enum):
 
 
 class ReturnReasonInput(str, Enum):
+    ARRIVED_LATE = "ARRIVED_LATE"
     COUNTERFEIT = "COUNTERFEIT"
     DAMAGED_ITEM_RECEIVED = "DAMAGED_ITEM_RECEIVED"
     DEFECTIVE = "DEFECTIVE"
@@ -908,6 +909,7 @@ class ReturnReasonInput(str, Enum):
     ORDERED_ACCIDENTALLY = "ORDERED_ACCIDENTALLY"
     ORDERED_WRONG_SIZE = "ORDERED_WRONG_SIZE"
     UNDISCLOSED = "UNDISCLOSED"
+    WITHDRAW_FROM_PURCHASE_CONTRACT = "WITHDRAW_FROM_PURCHASE_CONTRACT"
     WRONG_ITEM_RECEIVED = "WRONG_ITEM_RECEIVED"
 
 
@@ -1055,6 +1057,15 @@ class ThresholdStatus(str, Enum):
 
 class UserBenefitMembershipType(str, Enum):
     EBAY_PLUS = "EBAY_PLUS"
+
+
+class UserFeedbackTimeDuration(str, Enum):
+    DAYS_180 = "DAYS_180"
+    DAYS_30 = "DAYS_30"
+    DAYS_365 = "DAYS_365"
+    DAYS_7 = "DAYS_7"
+    DAYS_90 = "DAYS_90"
+    LIFETIME = "LIFETIME"
 
 
 class UserRegistrationMarketplace(str, Enum):

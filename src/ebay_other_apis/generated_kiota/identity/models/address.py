@@ -35,7 +35,7 @@ class Address(AdditionalDataHolder, Parsable):
     address_line2: Optional[str] = None
     # The city of the address.
     city: Optional[str] = None
-    # The two-letter <a href="https://www.iso.org/iso-3166-country-codes.html">ISO 3166</a> standard of the country of the address.
+    # The two-letter <a href="https://www.iso.org/iso-3166-country-codes.html">ISO 3166</a> standard code of the country of the address.
     country: Optional[CountryCodeEnum] = None
     # The county of the address.
     county: Optional[str] = None

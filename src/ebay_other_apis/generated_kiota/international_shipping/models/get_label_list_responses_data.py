@@ -26,7 +26,7 @@ class GetLabelListResponsesData(AdditionalDataHolder, Parsable):
     # Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.
     additional_data: dict[str, Any] = field(default_factory=dict)
 
-    # The base 64 string value for a shipping label.<br><br>This string value can be converted to a PDF file.
+    # The base64 string value for a shipping label.<br><br>This string value can be converted to a PDF file.
     base64_str: Optional[str] = None
     # A message relating to the status of the shipping label retrieval process.
     message: Optional[str] = None

@@ -53,7 +53,7 @@ class CreateAddressPreferenceRequestData(AdditionalDataHolder, Parsable):
     street2: Optional[str] = None
     # The third line, if applicable, of the street address of the address.<br><br><b>Max length</b>: 50 characters
     street3: Optional[str] = None
-    # The address type of the address being created.<br><br><b>Valid values</b>:<ul><li><code>SHIP_FROM_ADDRESS</code></li><li><code>RETURN_ADRESS</code></li></ul>
+    # The address type of the address being created.<br><br><b>Valid values</b>:<ul><li><code>SHIP_FROM_ADDRESS</code></li><li><code>RETURN_ADDRESS</code></li></ul>
     type: Optional[AddressTypeEnum] = None
     
     @staticmethod

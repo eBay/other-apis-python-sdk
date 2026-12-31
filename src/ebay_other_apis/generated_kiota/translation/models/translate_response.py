@@ -34,7 +34,7 @@ class TranslateResponse(AdditionalDataHolder, Parsable):
     from_: Optional[LanguageEnum] = None
     # The enumeration value indicates the language of the translated text.
     to: Optional[LanguageEnum] = None
-    # An array showing the input and translated text. Only one input string can be translated at this time. Support for multiple continuous text strings are expected in the future.
+    # An array showing the input and translated text. Only one input string can be translated at this time. Support for multiple continuous text strings is expected in the future.
     translations: Optional[list[Translation]] = None
     
     @staticmethod

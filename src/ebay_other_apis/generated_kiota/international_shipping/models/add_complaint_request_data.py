@@ -31,13 +31,13 @@ class AddComplaintRequestData(AdditionalDataHolder, Parsable):
 
     # This array specifies a list of packages, specified by their <b>packageId</b>, affected by the issue causing the complaint.<br><br>Package ID values are returned when creating a package through the <a href="/develop/api/sell/edelivery_international_shipping_api#sell-edelivery_international_shipping_api-package-createpackage">createPackage</a> method<br><br>This array is required if the complaint being filed is for a missing package.
     affected_packages: Optional[list[str]] = None
-    # The date in which the issue associated with the complaint occurred.<br><br><b>Format:</b> <code>YYYY-MM-DDTHH:MM:SS.SSSZ</code> 
+    # The date on which the issue associated with the complaint occurred.<br><br><b>Format:</b> <code>YYYY-MM-DDTHH:MM:SS.SSSZ</code> 
     complaint_date: Optional[str] = None
     # This string specifies the reason the complaint was filed.<br><br><b>Max length</b>: 200 characters
     complaint_reason: Optional[str] = None
     # The type of complaint being filed.<br><br><b>Valid values</b>:<ul><li><code>ABNORMAL_COLLECTION_COMPLAINT</code></li><li><code>ABNORMAL_PICKUP_COMPLAINT</code></li><li><code>LOST_PACKAGE_COMPLAINT</code></li></ul>
     complaint_type: Optional[ComplaintTypeEnum] = None
-    # The unique identifier of the address associated with the complaint.<br><br>This field is required if the complain being filed is associated with a specific address.
+    # The unique identifier of the address associated with the complaint.<br><br>This field is required if the complaint being filed is associated with a specific address.
     preference_id: Optional[int] = None
     # A remark to the seller themselves.
     remark: Optional[str] = None

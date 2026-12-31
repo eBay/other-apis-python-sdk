@@ -39,7 +39,7 @@ class GetCpscProfilesResponse(AdditionalDataHolder, Parsable):
     offset: Optional[int] = None
     # The URI for the previous page of results. This is returned if there is a previous page of results from the result set.
     prev: Optional[str] = None
-    # This array returns information about each CPSC profiles associated with the seller's eDIS account, including the name, identifier, and type of the profile.
+    # This array returns information about each CPSC profile associated with the seller's eDIS account, including the name, identifier, and type of the profile.
     profiles: Optional[list[CpscProfile]] = None
     # The total number of results that match the input criteria.
     total: Optional[int] = None

@@ -61,7 +61,7 @@ class GetAddressPreferencesResponses(AdditionalDataHolder, Parsable):
     street1: Optional[str] = None
     # The second line of the street address of the address.<br><br><span class="tablenote"><b>Note:</b> This field is always returned, but will show as null or have an empty value if not defined/applicable.</span>
     street2: Optional[str] = None
-    # The third line of the street address of address.<br><br><span class="tablenote"><b>Note:</b> This field is always returned, but will show as null or have an empty value if not defined/applicable.</span>
+    # The third line of the street address of the address.<br><br><span class="tablenote"><b>Note:</b> This field is always returned, but will show as null or have an empty value if not defined/applicable.</span>
     street3: Optional[str] = None
     # The address type of the address.
     type: Optional[AddressTypeEnum] = None

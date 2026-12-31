@@ -55,7 +55,7 @@ class PackageInfoRequest(AdditionalDataHolder, Parsable):
     package_width: Optional[float] = None
     # The unique identifier of the ship-from address used for the package.<br><br>Use the <a href="/develop/api/sell/edelivery_international_shipping_api#sell-edelivery_international_shipping_api-address_preference-getaddresspreferences">getAddressPreferences</a> method to retrieve valid ship-from <b>addressId</b> values associated with your account.
     ship_from_address_id: Optional[str] = None
-    # This container specifies the address details of the address ship-to address.
+    # This container specifies the address details of the ship-to address.
     ship_to_address: Optional[ShipToAddressRequestData] = None
     # The unique identifier of the shipping service being used for the package.<br><br>This value can be retrieved using the <a href="/develop/api/sell/edelivery_international_shipping_api#sell-edelivery_international_shipping_api-services-getservices">getServices</a> method.
     shipping_service_id: Optional[str] = None

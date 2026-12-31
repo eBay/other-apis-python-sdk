@@ -24,7 +24,7 @@ if TYPE_CHECKING:
 @dataclass
 class GetBatteryQualListResponses(AdditionalDataHolder, Parsable):
     """
-    This type defines the response container of the <b>getbatteryQualifications</b> method.
+    This type defines the response container of the <b>getBatteryQualifications</b> method.
     """
     # Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.
     additional_data: dict[str, Any] = field(default_factory=dict)
