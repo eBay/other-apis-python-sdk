@@ -38,9 +38,9 @@ class ServiceInfoResponses(AdditionalDataHolder, Parsable):
     description_jp: Optional[str] = None
     # Basic shipping service information in simplified Chinese.
     description_zh: Optional[str] = None
-    # This array lists includes all Ship From/Ship To combinations that the service supports. It also includes the type of batteries that may be shipping using the shipping service.
+    # This array includes all Ship From/Ship To combinations that the service supports. It also includes the type of batteries that may be shipped using the shipping service.
     directions: Optional[list[DirectionsResponses]] = None
-    # The incoterm information associated with the the shipping service.<br><br><b>Supported values</b>:<ul><li><code>DDP</code></li><li><code>DDU</code></li></ul>
+    # The incoterm information associated with the shipping service.<br><br><b>Supported values</b>:<ul><li><code>DDP</code></li><li><code>DDU</code></li></ul>
     incoterm: Optional[IncotermEnum] = None
     # This value indicates the maximum length (in centimeters) of the shipping package that the shipping service allows.<br><br><span class="tablenote"><b>Note:</b> This field is always returned, but will show as null or have an empty value if not defined/applicable.</span>
     max_length: Optional[float] = None
@@ -56,7 +56,7 @@ class ServiceInfoResponses(AdditionalDataHolder, Parsable):
     name_jp: Optional[str] = None
     # The shipping service name in simplified Chinese
     name_zh: Optional[str] = None
-    # The unique identifier of the shipping service being retrieved.<br><br>This value can be input in the <a href="/develop/api/sell/edelivery_international_shipping_api#sell-edelivery_international_shipping_api-package-createpackage.packageinforequest.shippingserviceid">shippingServiceId</a> field when creating a package through the the <b>createPackage</b> method.
+    # The unique identifier of the shipping service being retrieved.<br><br>This value can be input in the <a href="/develop/api/sell/edelivery_international_shipping_api#sell-edelivery_international_shipping_api-package-createpackage.packageinforequest.shippingserviceid">shippingServiceId</a> field when creating a package through the <b>createPackage</b> method.
     shipping_service_id: Optional[str] = None
     
     @staticmethod

@@ -38,7 +38,7 @@ class GetTrackingDetailResponsesData(AdditionalDataHolder, Parsable):
     district: Optional[str] = None
     # The postal code of where the tracking event occurred.<br><br><span class="tablenote"><b>Note:</b> This field is always returned, but will show as null or have an empty value if not defined/applicable.</span>
     event_postal_code: Optional[str] = None
-    # This timestamp the time and date the tracking event occurred.
+    # This timestamp indicates the time and date the tracking event occurred.
     event_time: Optional[str] = None
     # The province code where the tracking event occurred.<br><br>See <a href="https://www.edisebay.com/open/development-guide-detail?id=36" target="_blank">eDIS Address Code Reference Data</a> for province district codes.<br><br><span class="tablenote"><b>Note:</b> This field is always returned, but will show as null or have an empty value if not defined/applicable.</span>
     province: Optional[str] = None

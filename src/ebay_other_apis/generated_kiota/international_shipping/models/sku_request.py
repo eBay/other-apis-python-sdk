@@ -63,7 +63,7 @@ class SkuRequest(AdditionalDataHolder, Parsable):
     remark: Optional[str] = None
     # The stock keeping unit (SKU) identifier of the item.
     sku_number: Optional[str] = None
-    # The Harmonized System code for custom declaration. This value declares the category of the item..
+    # The Harmonized System code for customs declaration. This value declares the category of the item.
     tariff_code: Optional[str] = None
     # The weight of the item in grams.
     weight: Optional[float] = None

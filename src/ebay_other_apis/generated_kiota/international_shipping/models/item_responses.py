@@ -56,7 +56,7 @@ class ItemResponses(AdditionalDataHolder, Parsable):
     pay_pal_email: Optional[str] = None
     # The buyer's PayPal message
     pay_pal_message: Optional[str] = None
-    # The date and time that the payment was received by the seller. This timestamp is returned in ISO 8601 format, which uses the 24-hour Universal Coordinated Time (UTC) clock.
+    # The date and time that the payment was received by the seller. This timestamp is returned in ISO 8601 format, which uses the 24-hour Coordinated Universal Time (UTC) clock.
     payment_date: Optional[str] = None
     # The quantity of the line item shipped with the package.
     posted_quantity: Optional[int] = None

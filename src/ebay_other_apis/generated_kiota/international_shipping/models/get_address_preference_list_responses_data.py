@@ -24,7 +24,7 @@ if TYPE_CHECKING:
 @dataclass
 class GetAddressPreferenceListResponsesData(AdditionalDataHolder, Parsable):
     """
-    This type defines the list of addresses associated with a eDIS account.
+    This type defines the list of addresses associated with an eDIS account.
     """
     # Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.
     additional_data: dict[str, Any] = field(default_factory=dict)

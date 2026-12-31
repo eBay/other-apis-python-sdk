@@ -30,7 +30,7 @@ class ShipToAddressRequestData(AdditionalDataHolder, Parsable):
     city: Optional[str] = None
     # The name of the company associated with the ship-to address.
     company: Optional[str] = None
-    # The name of the contact person associated with the the ship-to address.
+    # The name of the contact person associated with the ship-to address.
     contact: Optional[str] = None
     # The two-letter country code of the ship-to address.
     country_code: Optional[str] = None

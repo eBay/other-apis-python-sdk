@@ -42,7 +42,7 @@ class PickupAddressRequestData(AdditionalDataHolder, Parsable):
     phone: Optional[str] = None
     # The postal code of the pickup address.
     postcode: Optional[str] = None
-    # The province code of the the pickup address.<br><br>See <a href="https://www.edisebay.com/open/development-guide-detail?id=36" target="_blank">eDIS Address Code Reference Data</a> for valid province codes.
+    # The province code of the pickup address.<br><br>See <a href="https://www.edisebay.com/open/development-guide-detail?id=36" target="_blank">eDIS Address Code Reference Data</a> for valid province codes.
     province: Optional[str] = None
     # The first line of the street address of the pickup address.<br><br><b>Max length</b>: 50 characters
     street1: Optional[str] = None
